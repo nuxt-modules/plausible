@@ -13,6 +13,7 @@ export default defineNuxtPlugin({
           {
             rel: 'preconnect',
             href: options.apiHost,
+            crossorigin: 'anonymous',
           },
         ],
       })
