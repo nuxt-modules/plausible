@@ -107,7 +107,7 @@ File download tracking covers common file types (pdf, xlsx, docx, zip, etc.) unl
 export default defineNuxtConfig({
   plausible: {
     fileDownloads: {
-      fileExtensions: ['pdf', 'zip', 'csv']
+      fileExtensions: ['pdf', 'zip', 'csv'],
     },
   },
 })
@@ -118,21 +118,21 @@ export default defineNuxtConfig({
 
 ## Module Options
 
-| Option                 | Type                                 | Default                      | Description                                                                                                          |
-| ---------------------- | ------------------------------------ | ---------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `enabled`              | `boolean`                            | `true`                       | Whether the tracker shall be enabled.                                                                                |
-| `hashMode`             | `boolean`                            | `false`                      | Whether page views shall be tracked when the URL hash changes. Enable this if your Nuxt app uses hash-based routing. |
-| `domain`               | `string`                             | `''`                         | The domain to bind tracking events to, `window.location.hostname` when empty.                                         |
-| `ignoredHostnames`     | `string[]`                           | `['localhost']`              | Hostnames to ignore when tracking events. See [Ignore Hostnames](#ignore-hostnames).                                 |
-| `ignoreSubDomains`     | `boolean`                            | `false`                      | Also ignore subdomains of `ignoredHostnames`. Has no effect on `localhost`, so it does nothing until you add a hostname of your own. |
-| `apiHost`              | `string`                             | `'https://plausible.io'`     | The API host to send events to.                                                                           |
-| `autoPageviews`        | `boolean`                            | `true`                       | Track page views automatically. Disable this if you want to manually manage pageview tracking.                       |
-| `autoOutboundTracking` | `boolean`                            | `false`                      | Track outbound link clicks automatically.                                                                            |
-| `fileDownloads`        | `boolean \| { fileExtensions: string[] }` | `false`                      | Track file downloads automatically. Pass an object to customize tracked file extensions.                             |
-| `formSubmissions`      | `boolean`                            | `false`                      | Track form submissions automatically.                                                                                |
-| `logIgnoredEvents`     | `boolean`                            | `false`                      | Log ignored events to the console.                                                                                   |
-| `proxy`                | `boolean`                            | `false`                      | Route events through your own origin instead of the Plausible API host. See [Proxy Events Through Your Server](#proxy-events-through-your-server). |
-| `proxyBaseEndpoint`    | `string`                             | `'/_plausible'`              | Base path the proxy answers on. The event route sits below it, at `/_plausible/api/event`.                           |
+| Option                 | Type                                      | Default                  | Description                                                                                                                                        |
+| ---------------------- | ----------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `enabled`              | `boolean`                                 | `true`                   | Whether the tracker shall be enabled.                                                                                                              |
+| `hashMode`             | `boolean`                                 | `false`                  | Whether page views shall be tracked when the URL hash changes. Enable this if your Nuxt app uses hash-based routing.                               |
+| `domain`               | `string`                                  | `''`                     | The domain to bind tracking events to, `window.location.hostname` when empty.                                                                      |
+| `ignoredHostnames`     | `string[]`                                | `['localhost']`          | Hostnames to ignore when tracking events. See [Ignore Hostnames](#ignore-hostnames).                                                               |
+| `ignoreSubDomains`     | `boolean`                                 | `false`                  | Also ignore subdomains of `ignoredHostnames`. Has no effect on `localhost`, so it does nothing until you add a hostname of your own.               |
+| `apiHost`              | `string`                                  | `'https://plausible.io'` | The API host to send events to.                                                                                                                    |
+| `autoPageviews`        | `boolean`                                 | `true`                   | Track page views automatically. Disable this if you want to manually manage pageview tracking.                                                     |
+| `autoOutboundTracking` | `boolean`                                 | `false`                  | Track outbound link clicks automatically.                                                                                                          |
+| `fileDownloads`        | `boolean \| { fileExtensions: string[] }` | `false`                  | Track file downloads automatically. Pass an object to customize tracked file extensions.                                                           |
+| `formSubmissions`      | `boolean`                                 | `false`                  | Track form submissions automatically.                                                                                                              |
+| `logIgnoredEvents`     | `boolean`                                 | `false`                  | Log ignored events to the console.                                                                                                                 |
+| `proxy`                | `boolean`                                 | `false`                  | Route events through your own origin instead of the Plausible API host. See [Proxy Events Through Your Server](#proxy-events-through-your-server). |
+| `proxyBaseEndpoint`    | `string`                                  | `'/_plausible'`          | Base path the proxy answers on. The event route sits below it, at `/_plausible/api/event`.                                                         |
 
 ## Composables
 
@@ -145,10 +145,7 @@ Track a custom event. Pass a goal's name as `eventName` to record that goal.
 **Type Declarations**
 
 ```ts
-function useTrackEvent(
-  eventName: string,
-  options?: PlausibleEventOptions,
-): void
+function useTrackEvent(eventName: string, options?: PlausibleEventOptions): void
 ```
 
 **Example**
@@ -159,12 +156,12 @@ useTrackEvent('signup')
 
 // Tracks the `Download` goal passing a `method` property
 useTrackEvent('Download', {
-  props: { method: 'HTTP' }
+  props: { method: 'HTTP' },
 })
 
 // Tracks the `Purchase` goal with revenue data
 useTrackEvent('Purchase', {
-  revenue: { amount: 15.99, currency: 'USD' }
+  revenue: { amount: 15.99, currency: 'USD' },
 })
 ```
 
@@ -175,9 +172,7 @@ Manually track a page view.
 **Type Declarations**
 
 ```ts
-function useTrackPageview(
-  options?: PlausibleEventOptions,
-): void
+function useTrackPageview(options?: PlausibleEventOptions): void
 ```
 
 **Example**
@@ -193,13 +188,13 @@ useTrackPageview({ url: 'https://example.com/virtual-page' })
 
 Both composables take the same options:
 
-| Option        | Type                                                          | Description                                                                                                      |
-| ------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `props`       | `Record<string, string \| number \| boolean>`                 | [Custom properties](https://plausible.io/docs/custom-props/introduction) of the event.                           |
+| Option        | Type                                                          | Description                                                                                                            |
+| ------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `props`       | `Record<string, string \| number \| boolean>`                 | [Custom properties](https://plausible.io/docs/custom-props/introduction) of the event.                                 |
 | `revenue`     | `{ amount: number \| string, currency: string }`              | [Revenue](https://plausible.io/docs/ecommerce-revenue-tracking) of the event, in an ISO 4217 `currency` such as `USD`. |
-| `interactive` | `boolean`                                                     | Defaults to `true`, and `false` keeps the event out of the bounce rate.                                           |
-| `url`         | `string`                                                      | The full page URL to record instead of the current one.                                                          |
-| `callback`    | `(result?: { status: number } \| { error: unknown }) => void` | Called with `{ status }` for a response, `{ error }` for a failed request, and no argument for an ignored event. |
+| `interactive` | `boolean`                                                     | Defaults to `true`, and `false` keeps the event out of the bounce rate.                                                |
+| `url`         | `string`                                                      | The full page URL to record instead of the current one.                                                                |
+| `callback`    | `(result?: { status: number } \| { error: unknown }) => void` | Called with `{ status }` for a response, `{ error }` for a failed request, and no argument for an ignored event.       |
 
 ## 💻 Development
 

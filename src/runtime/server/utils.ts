@@ -4,9 +4,11 @@ import { createError } from 'nuxt/server'
  * Reads a body stream and stops at `limit`, because a chunked request declares no
  * length to turn it away by.
  */
-export async function readBodyStream(stream: ReadableStream<Uint8Array> | null, limit: number): Promise<Uint8Array<ArrayBuffer> | undefined> {
-  if (!stream)
-    return
+export async function readBodyStream(
+  stream: ReadableStream<Uint8Array> | null,
+  limit: number,
+): Promise<Uint8Array<ArrayBuffer> | undefined> {
+  if (!stream) return
 
   const reader = stream.getReader()
   const chunks: Uint8Array[] = []
@@ -16,8 +18,7 @@ export async function readBodyStream(stream: ReadableStream<Uint8Array> | null, 
     const result = await reader.read().catch(() => {
       throw unreadablePayloadError()
     })
-    if (result.done)
-      break
+    if (result.done) break
 
     size += result.value.byteLength
     if (size > limit) {
@@ -27,8 +28,7 @@ export async function readBodyStream(stream: ReadableStream<Uint8Array> | null, 
     chunks.push(result.value)
   }
 
-  if (chunks.length === 0)
-    return
+  if (chunks.length === 0) return
 
   const body = new Uint8Array(size)
   let offset = 0

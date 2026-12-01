@@ -1,5 +1,11 @@
 import type { ModuleOptions } from '../../module'
-import { createError, defineEventHandler, getRequestHeader, getRequestIP, useRuntimeConfig } from 'nuxt/server'
+import {
+  createError,
+  defineEventHandler,
+  getRequestHeader,
+  getRequestIP,
+  useRuntimeConfig,
+} from 'nuxt/server'
 import { joinURL } from 'ufo'
 import { payloadTooLargeError, readBodyStream } from './utils'
 
@@ -23,8 +29,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const contentLength = Number(getRequestHeader(event, 'content-length'))
-  if (contentLength > MAX_BODY_SIZE)
-    throw payloadTooLargeError()
+  if (contentLength > MAX_BODY_SIZE) throw payloadTooLargeError()
 
   const body = await readBodyStream(event.req.body, MAX_BODY_SIZE).catch((error) => {
     // The rest of the body stays unread, so the connection can't serve another request.
@@ -35,14 +40,12 @@ export default defineEventHandler(async (event) => {
 
   for (const name of FORWARDED_HEADERS) {
     const value = getRequestHeader(event, name)
-    if (value)
-      headers.set(name, value)
+    if (value) headers.set(name, value)
   }
 
   // Plausible prefers `x-plausible-ip` and `cf-connecting-ip` over this one, and neither is forwarded.
   const clientIP = getRequestIP(event, { xForwardedFor: true })
-  if (clientIP)
-    headers.set('x-forwarded-for', clientIP)
+  if (clientIP) headers.set('x-forwarded-for', clientIP)
 
   let response: Response
   try {
@@ -51,8 +54,7 @@ export default defineEventHandler(async (event) => {
       body,
       headers,
     })
-  }
-  catch (error) {
+  } catch (error) {
     console.error('[nuxt-plausible]', error)
 
     throw createError({
@@ -62,8 +64,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const responseHeaders = new Headers(response.headers)
-  for (const name of ENCODING_HEADERS)
-    responseHeaders.delete(name)
+  for (const name of ENCODING_HEADERS) responseHeaders.delete(name)
 
   return new Response(response.body, {
     status: response.status,

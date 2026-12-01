@@ -67,21 +67,11 @@ function pushRoute() {
 
   <h3>Composables</h3>
   <div class="button-group">
-    <button @click="trackEvent">
-      useTrackEvent
-    </button>
-    <button @click="trackNonInteractiveEvent">
-      Non-interactive Event
-    </button>
-    <button @click="trackRevenue">
-      Revenue Event
-    </button>
-    <button @click="trackPageview">
-      useTrackPageview
-    </button>
-    <button @click="pushRoute">
-      navigateTo
-    </button>
+    <button @click="trackEvent">useTrackEvent</button>
+    <button @click="trackNonInteractiveEvent">Non-interactive Event</button>
+    <button @click="trackRevenue">Revenue Event</button>
+    <button @click="trackPageview">useTrackPageview</button>
+    <button @click="pushRoute">navigateTo</button>
   </div>
 
   <h3>File Downloads</h3>
@@ -92,25 +82,18 @@ function pushRoute() {
 
   <h3>Form Submissions</h3>
   <form @submit.prevent>
-    <label>Email: <input type="email" name="email" placeholder="test@example.com"></label>
+    <label>Email: <input type="email" name="email" placeholder="test@example.com" /></label>
     &nbsp;
-    <button type="submit">
-      Submit
-    </button>
+    <button type="submit">Submit</button>
   </form>
 
   <h3>Links</h3>
   <ul>
     <li>
-      <a href="https://github.com/nuxt-modules/plausible">
-        Plausible (same page)
-      </a>
+      <a href="https://github.com/nuxt-modules/plausible"> Plausible (same page) </a>
     </li>
     <li>
-      <a
-        href="https://github.com/nuxt-modules/plausible"
-        target="_blank"
-      >
+      <a href="https://github.com/nuxt-modules/plausible" target="_blank">
         Plausible (another tab)
       </a>
     </li>

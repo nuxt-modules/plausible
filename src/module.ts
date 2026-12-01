@@ -166,7 +166,8 @@ export default defineNuxtModule<ModuleOptions>({
     const { resolve } = createResolver(import.meta.url)
 
     const runtimeOptions = nuxt.options.runtimeConfig.public.plausible
-    const ignoredHostnames = runtimeOptions?.ignoredHostnames ?? options.ignoredHostnames ?? DEFAULT_HOSTNAMES
+    const ignoredHostnames =
+      runtimeOptions?.ignoredHostnames ?? options.ignoredHostnames ?? DEFAULT_HOSTNAMES
 
     nuxt.options.runtimeConfig.public.plausible = {
       ...defu(runtimeOptions, options),
@@ -176,11 +177,22 @@ export default defineNuxtModule<ModuleOptions>({
 
     nuxt.options.build.transpile.push(resolve('runtime'))
 
-    if (nuxt.options.runtimeConfig.public.plausible.enabled && nuxt.options.runtimeConfig.public.plausible.proxy) {
-      const proxyBaseEndpoint = withoutTrailingSlash(withLeadingSlash(nuxt.options.runtimeConfig.public.plausible.proxyBaseEndpoint))
+    if (
+      nuxt.options.runtimeConfig.public.plausible.enabled &&
+      nuxt.options.runtimeConfig.public.plausible.proxy
+    ) {
+      const proxyBaseEndpoint = withoutTrailingSlash(
+        withLeadingSlash(nuxt.options.runtimeConfig.public.plausible.proxyBaseEndpoint),
+      )
       const assertProxyBaseEndpointIsFree = (handlers: { route?: string }[]) => {
-        if (handlers.some(handler => handler.route && isRouteWithin(handler.route, proxyBaseEndpoint)))
-          throw new Error(`The route \`${proxyBaseEndpoint}\` is already in use. Please use the \`proxyBaseEndpoint\` option to change the base URL of the proxy endpoint.`)
+        if (
+          handlers.some(
+            (handler) => handler.route && isRouteWithin(handler.route, proxyBaseEndpoint),
+          )
+        )
+          throw new Error(
+            `The route \`${proxyBaseEndpoint}\` is already in use. Please use the \`proxyBaseEndpoint\` option to change the base URL of the proxy endpoint.`,
+          )
       }
 
       assertProxyBaseEndpointIsFree([
@@ -188,7 +200,7 @@ export default defineNuxtModule<ModuleOptions>({
         ...nuxt.options.devServerHandlers,
       ])
       // File routes are only known once Nitro has scanned them.
-      nuxt.hook('nitro:init', nitro => assertProxyBaseEndpointIsFree(nitro.scannedHandlers))
+      nuxt.hook('nitro:init', (nitro) => assertProxyBaseEndpointIsFree(nitro.scannedHandlers))
 
       addServerHandler({
         route: joinURL(proxyBaseEndpoint, 'api/event'),
@@ -198,7 +210,7 @@ export default defineNuxtModule<ModuleOptions>({
     }
 
     addImports(
-      ['useTrackEvent', 'useTrackPageview'].map(name => ({
+      ['useTrackEvent', 'useTrackPageview'].map((name) => ({
         name,
         from: resolve(`runtime/composables/${name}`),
       })),

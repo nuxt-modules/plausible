@@ -25,6 +25,8 @@ describe('preconnect (proxy: false)', () => {
   it('renders the hint for https://plausible.io into the server HTML', async () => {
     const html = await $fetch<string>('/')
 
-    expect(html).toContain('<link rel="preconnect" href="https://plausible.io" crossorigin="anonymous">')
+    expect(html).toContain(
+      '<link rel="preconnect" href="https://plausible.io" crossorigin="anonymous">',
+    )
   })
 })

@@ -5,8 +5,7 @@ import type { PlausibleConfig, PlausibleRequestPayload } from '@plausible-analyt
  * so `NUXT_PUBLIC_PLAUSIBLE_IGNORED_HOSTNAMES=staging.example.com` arrives as a string.
  */
 export function normalizeHostnames(hostnames: string | string[]): string[] {
-  if (typeof hostnames === 'string')
-    return [hostnames]
+  if (typeof hostnames === 'string') return [hostnames]
 
   return Array.from(new Set(hostnames))
 }
@@ -23,14 +22,13 @@ export function buildHostnameFilter(
   ignoredHostnames: string[],
   ignoreSubDomains: boolean,
 ): PlausibleConfig['transformRequest'] {
-  const customIgnoredHostnames = ignoredHostnames.filter(hostname => hostname !== 'localhost')
+  const customIgnoredHostnames = ignoredHostnames.filter((hostname) => hostname !== 'localhost')
 
-  if (customIgnoredHostnames.length === 0)
-    return
+  if (customIgnoredHostnames.length === 0) return
 
   return (payload: PlausibleRequestPayload) => {
     const { hostname } = window.location
-    const isIgnored = customIgnoredHostnames.some(ignoredHostname =>
+    const isIgnored = customIgnoredHostnames.some((ignoredHostname) =>
       ignoreSubDomains
         ? hostname === ignoredHostname || hostname.endsWith(`.${ignoredHostname}`)
         : hostname === ignoredHostname,

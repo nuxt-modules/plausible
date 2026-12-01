@@ -10,17 +10,14 @@ export default defineNuxtPlugin({
   setup() {
     const { plausible: options } = useRuntimeConfig().public
 
-    if (!options.enabled)
-      return
+    if (!options.enabled) return
 
     const ignoredHostnames = normalizeHostnames(options.ignoredHostnames)
 
     init({
       domain: options.domain || window.location.hostname,
       endpoint: joinURL(
-        options.proxy
-          ? withLeadingSlash(options.proxyBaseEndpoint)
-          : options.apiHost,
+        options.proxy ? withLeadingSlash(options.proxyBaseEndpoint) : options.apiHost,
         'api/event',
       ),
       autoCapturePageviews: options.autoPageviews,
