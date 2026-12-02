@@ -42,7 +42,7 @@
     "release": "bumpp"
   },
   "dependencies": {
-    "@nuxt/kit": "^4.6.4",
+    "@nuxt/kit": "^4.7.1",
     "@plausible-analytics/tracker": "^0.4.7",
     "defu": "^6.1.7",
     "ufo": "^1.6.4"
@@ -50,12 +50,12 @@
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
     "@nuxt/module-builder": "^1.0.4",
-    "@nuxt/schema": "^4.6.4",
+    "@nuxt/schema": "^4.7.1",
     "@nuxt/test-utils": "^4.4.0",
     "@types/node": "^26.6.6",
     "bumpp": "^12.3.0",
     "eslint": "^10.14.0",
-    "nuxt": "^4.6.4",
+    "nuxt": "^4.7.1",
     "oxfmt": "^0.80.0",
     "srvx": "^1.0.8",
     "typescript": "^6.0.3",
